@@ -1,0 +1,247 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #0b0e14;
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  user-select: none;
+}
+
+#game-container,
+#game-container canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ============================ HUD ============================ */
+
+#hud {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  color: #fff;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* --- Minimapa + salud --- */
+
+#minimap-wrap {
+  position: absolute;
+  left: 18px;
+  bottom: 18px;
+  width: 220px;
+}
+
+#minimap {
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, 0.75);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.55);
+  background: #1c2026;
+}
+
+#health-wrap {
+  margin-top: 8px;
+  height: 12px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  overflow: hidden;
+}
+
+#health-bar {
+  height: 100%;
+  width: 100%;
+  border-radius: 5px;
+  background: linear-gradient(90deg, #2ecc71, #27ae60);
+  transition: width 0.25s ease;
+}
+
+#health-bar.low {
+  background: linear-gradient(90deg, #e74c3c, #c0392b);
+}
+
+/* --- Panel de estado --- */
+
+#status-panel {
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  text-align: right;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+#money {
+  font-size: 26px;
+  font-weight: 700;
+  color: #7dde8b;
+  letter-spacing: 1px;
+}
+
+#clock {
+  font-size: 18px;
+  font-weight: 600;
+  color: #e8e8e8;
+  margin-top: 2px;
+}
+
+#speedo {
+  margin-top: 6px;
+  font-size: 20px;
+  font-weight: 700;
+  color: #ffd166;
+}
+
+#wanted {
+  margin-top: 2px;
+  font-size: 22px;
+  letter-spacing: 3px;
+}
+
+#wanted .star {
+  color: #ffd166;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+#wanted .star.off {
+  color: rgba(255, 255, 255, 0.18);
+  text-shadow: none;
+}
+
+#weapon {
+  margin-top: 8px;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 4px 12px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+#weapon-name {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: #e8e8e8;
+  text-transform: uppercase;
+}
+
+#weapon-ammo {
+  font-size: 20px;
+  font-weight: 800;
+  color: #ffa63e;
+}
+
+/* --- Prompt de interacción --- */
+
+#prompt {
+  position: absolute;
+  bottom: 90px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 8px 18px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  font-size: 16px;
+}
+
+#prompt b {
+  color: #ffd166;
+}
+
+/* --- Mensajes grandes --- */
+
+#big-message {
+  position: absolute;
+  top: 22%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 30px;
+  font-weight: 700;
+  color: #ffd166;
+  text-shadow: 0 3px 8px rgba(0, 0, 0, 0.85);
+  animation: bigmsg 2.2s ease forwards;
+  white-space: nowrap;
+}
+
+@keyframes bigmsg {
+  0%   { opacity: 0; transform: translateX(-50%) scale(0.8); }
+  15%  { opacity: 1; transform: translateX(-50%) scale(1.05); }
+  25%  { transform: translateX(-50%) scale(1); }
+  80%  { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* --- Ayuda de controles --- */
+
+#controls-help {
+  position: absolute;
+  right: 20px;
+  bottom: 18px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.help-title {
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: #ffd166;
+  margin-bottom: 4px;
+}
+
+.help-title span {
+  color: #999;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.help-body b {
+  color: #9ecbff;
+}
+
+/* --- Pantalla de muerte --- */
+
+#death-screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(60, 0, 0, 0.55);
+  backdrop-filter: blur(2px);
+}
+
+#death-text {
+  font-size: 46px;
+  font-weight: 800;
+  letter-spacing: 4px;
+  color: #ff5252;
+  text-shadow: 0 4px 12px rgba(0, 0, 0, 0.9);
+}
+
+#death-sub {
+  margin-top: 10px;
+  font-size: 18px;
+  color: #ddd;
+}

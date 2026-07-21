@@ -1,0 +1,9 @@
+{
+  "name": "ciudad-abierta",
+  "version": "1.0.0",
+  "description": "Prototipo de juego de mundo abierto estilo GTA que corre nativamente en el navegador (Three.js + físicas arcade propias).",
+  "type": "module",
+  "scripts": {
+    "start": "python3 -m http.server 8080"
+  }
+}

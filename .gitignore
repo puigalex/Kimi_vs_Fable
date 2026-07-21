@@ -1,0 +1,22 @@
+# Dependencias (Three.js va vendorizado en fable/lib y k3/libs a propósito)
+node_modules/
+
+# Configuración local de Claude Code (permisos por máquina, no se comparte)
+.claude/settings.local.json
+**/.claude/settings.local.json
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+# Editores
+.vscode/
+.idea/
+*.swp
+
+# Logs y temporales
+*.log
+*.tmp
+
+# Capturas de pruebas locales
+shot*.png

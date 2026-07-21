@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CIUDAD K3 — Prototipo GTA Web</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="css/style.css" />
+  <script type="importmap">
+    { "imports": { "three": "./libs/three.module.js" } }
+  </script>
+</head>
+<body>
+  <canvas id="game"></canvas>
+
+  <!-- HUD -->
+  <div id="hud" class="hidden">
+    <div id="topleft">
+      <div id="healthwrap"><div id="healthbar"></div></div>
+      <div id="stars"></div>
+      <div id="ammo" class="hidden"></div>
+    </div>
+    <div id="crosshair" class="hidden"></div>
+    <div id="speedo" class="hidden"><span id="speedval">0</span><small> km/h</small></div>
+    <canvas id="minimap" width="200" height="200"></canvas>
+    <div id="prompt" class="hidden"></div>
+  </div>
+
+  <!-- Pantalla de inicio / pausa -->
+  <div id="overlay">
+    <div class="panel">
+      <h1>CIUDAD <span>K3</span></h1>
+      <p class="sub">Prototipo de mundo abierto estilo GTA — 100% en el navegador</p>
+      <div class="controls">
+        <div><b>W A S D</b> Moverse / Conducir</div>
+        <div><b>Shift</b> Correr</div>
+        <div><b>Clic</b> Disparar (con arma)</div>
+        <div><b>Ratón</b> Cámara / Apuntar</div>
+        <div><b>E</b> Entrar / Salir de vehículos</div>
+        <div><b>Espacio</b> Freno de mano</div>
+        <div><b>R</b> Reposicionar coche</div>
+        <div><b>Flechas</b> Alternativa a WASD</div>
+      </div>
+      <p class="hint">Recoge armas flotantes por la ciudad. Atropellar peatones, disparar
+        o chocar patrullas sube tu nivel de búsqueda ★</p>
+      <button id="startbtn">▶ &nbsp;JUGAR</button>
+    </div>
+  </div>
+
+  <!-- Pantalla de muerte -->
+  <div id="wasted" class="hidden"><span>ELIMINADO</span></div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

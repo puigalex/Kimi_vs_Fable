@@ -1,0 +1,10 @@
+{
+  "name": "ciudad-k3",
+  "version": "1.0.0",
+  "description": "Prototipo de mundo abierto estilo GTA que corre en el navegador (Three.js + físicas arcade propias)",
+  "type": "module",
+  "scripts": {
+    "start": "python3 -m http.server 8000",
+    "serve": "npx --yes serve -l 8000 ."
+  }
+}

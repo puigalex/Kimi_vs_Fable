@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ciudad Abierta — Prototipo GTA Web</title>
+  <link rel="stylesheet" href="src/style.css" />
+  <script type="importmap">
+    { "imports": { "three": "./lib/three.module.js" } }
+  </script>
+</head>
+<body>
+  <div id="game-container"></div>
+
+  <!-- ===================== HUD (HTML/CSS sobre el canvas) ===================== -->
+  <div id="hud">
+
+    <!-- Minimapa + salud (abajo-izquierda, estilo GTA) -->
+    <div id="minimap-wrap">
+      <canvas id="minimap" width="220" height="220"></canvas>
+      <div id="health-wrap">
+        <div id="health-bar"></div>
+      </div>
+    </div>
+
+    <!-- Estado (arriba-derecha) -->
+    <div id="status-panel">
+      <div id="money">$ 0</div>
+      <div id="wanted"><span class="star off">★</span><span class="star off">★</span><span class="star off">★</span></div>
+      <div id="clock">08:00</div>
+      <div id="speedo" class="hidden">0 km/h</div>
+      <div id="weapon" class="hidden">
+        <span id="weapon-name">Pistola</span>
+        <span id="weapon-ammo">12</span>
+      </div>
+    </div>
+
+    <!-- Aviso de interacción (centro-abajo) -->
+    <div id="prompt" class="hidden">Pulsa <b>E</b> para entrar al vehículo</div>
+
+    <!-- Mensajes grandes (centro) -->
+    <div id="big-message" class="hidden"></div>
+
+    <!-- Ayuda de controles (abajo-derecha) -->
+    <div id="controls-help">
+      <div class="help-title">CONTROLES <span>(H para ocultar)</span></div>
+      <div class="help-body">
+        <div><b>W A S D</b> — moverse / conducir</div>
+        <div><b>Shift</b> — correr</div>
+        <div><b>E</b> — entrar / salir del vehículo</div>
+        <div><b>Espacio</b> — freno de mano</div>
+        <div><b>Clic / F</b> — disparar (busca armas ⌐)</div>
+        <div><b>1 · 2 · 3</b> — puños / pistola / subfusil</div>
+        <div><b>Ratón (arrastrar)</b> — girar cámara</div>
+      </div>
+    </div>
+
+    <!-- Pantalla de muerte -->
+    <div id="death-screen" class="hidden">
+      <div id="death-text">TE HAN ATROPELLADO</div>
+      <div id="death-sub">Reapareciendo…</div>
+    </div>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
